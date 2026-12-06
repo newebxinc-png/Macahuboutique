@@ -1,0 +1,29 @@
+MACAHU BOUTIQUE - Tienda web completa
+
+ABRIRLA
+Doble clic en index.html. No necesita instalar nada.
+
+LO PRIMERO QUE DEBES HACER (todo en js/products.js)
+1. Completa los textos que dicen [COMPLETAR]: razón social, NIT, dirección, correo,
+   plazo de garantía y días de cambio. Se resaltan en la página hasta que los llenes.
+2. Cambia el número de WhatsApp (whatsapp) y el Instagram.
+3. Pide a un abogado que revise términos, privacidad, devoluciones y transparencia
+   antes de publicar. Son una base informativa, no asesoría legal.
+
+AGREGAR PRODUCTOS
+- Abre admin.html, llena el formulario y copia el resultado dentro de
+  products: [ ... ] en js/products.js.
+- Mientras products esté vacío, la tienda muestra "Esperando productos".
+- Para fotos: guárdalas en la carpeta assets/ y escribe image: "assets/foto.jpg".
+
+PUBLICAR EN INTERNET
+Sube toda la carpeta a Netlify, Vercel, GitHub Pages o a tu hosting.
+404.html funciona como página de error en esos servicios.
+
+ARCHIVOS
+index.html, terminos.html, privacidad.html, devoluciones.html,
+transparencia.html, 404.html, admin.html
+css/styles.css  diseño y animaciones
+js/products.js  configuración, datos del negocio y productos
+js/common.js    tema, menú, animaciones, aviso de almacenamiento
+js/shop.js      catálogo, favoritos, carrito, pedido por WhatsApp

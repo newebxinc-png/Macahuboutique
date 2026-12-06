@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Generador de productos | Macahu Boutique</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/styles.css">
+<style>.ad{max-width:880px;margin:40px auto;padding:0 22px}.ad form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--surface);padding:26px;border-radius:20px;border:1px solid var(--line)}
+.ad label{display:grid;gap:4px;font-weight:600;font-size:13px}.ad input,.ad select,.ad textarea{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:11px 12px;font-size:14px}
+.ad .full{grid-column:1/-1}.ad pre{background:var(--deep);color:#E8E6F7;border-radius:16px;padding:20px;overflow:auto;font-size:13px;line-height:1.55;min-height:120px}@media(max-width:620px){.ad form{grid-template-columns:1fr}}</style></head>
+<body><div class="ad"><h1 style="font-size:40px">Generador de productos</h1><p style="color:var(--muted)">Llena los datos de cada joya, toca «Agregar a la lista» y copia el resultado dentro de <b>products: [ ... ]</b> en el archivo <b>js/products.js</b>. Las fotos van en la carpeta <b>assets/</b>.</p>
+<form id="f"><label>Nombre<input id="n" required></label><label>Categoría<select id="c"></select></label><label>Precio (COP)<input id="p" type="number" min="0" required></label><label>Precio anterior (opcional)<input id="o" type="number" min="0"></label>
+<label>Etiqueta (opcional)<input id="t" placeholder="Nuevo, Favorito..."></label><label>Foto (opcional)<input id="i" placeholder="assets/mi-foto.jpg"></label><label class="full">Descripción (material, medidas, cuidados)<textarea id="d" rows="3"></textarea></label>
+<label class="full" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="s"> Agotado</label><button class="btn btn-p full" type="submit">Agregar a la lista</button></form>
+<h2 style="font-size:26px;margin:30px 0 10px">Resultado</h2><pre id="out">// Aquí aparecerán tus productos</pre>
+<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-p" id="copy">Copiar</button><button class="btn btn-g" id="reset">Borrar lista</button><a class="btn btn-g" href="index.html">Volver a la tienda</a></div></div>
+<script src="js/products.js"></script><script>
+var L=[],$=function(i){return document.getElementById(i)};$("c").innerHTML=MACAHU.categories.map(function(c){return"<option>"+c.id+"</option>"}).join("");
+function q(s){return JSON.stringify(s)}
+function show(){$("out").textContent=L.length?L.map(function(p,k){var o="  { id: "+(k+1)+", name: "+q(p.n)+", cat: "+q(p.c)+", price: "+p.p;if(p.o)o+=", oldPrice: "+p.o;if(p.t)o+=", tag: "+q(p.t);if(p.i)o+=", image: "+q(p.i);if(p.d)o+=", desc: "+q(p.d);if(p.s)o+=", soldOut: true";return o+" }"}).join(",\n"):"// Aquí aparecerán tus productos"}
+$("f").onsubmit=function(e){e.preventDefault();L.push({n:$("n").value.trim(),c:$("c").value,p:+$("p").value,o:+$("o").value,t:$("t").value.trim(),i:$("i").value.trim(),d:$("d").value.trim(),s:$("s").checked});this.reset();show()};
+$("copy").onclick=function(){navigator.clipboard.writeText($("out").textContent).then(function(){$("copy").textContent="¡Copiado!";setTimeout(function(){$("copy").textContent="Copiar"},1500)})};
+$("reset").onclick=function(){L=[];show()};
+</script></body></html>
